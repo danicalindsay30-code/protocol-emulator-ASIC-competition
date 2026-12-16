@@ -3,7 +3,7 @@ project:
   title:        "Jane Street Protocol emulator ASIC competition"      # Project title
   author:       "Danica Lindsay"      # Your name
   discord:      "danixa"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  ""      # One line description of what your project does
+   description:  "Reprogrammable chip for UART, SPI and I2C" # One line description of what your project does
   language:     "SystemVerilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
   clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
 
@@ -23,7 +23,7 @@ project:
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: ""
+  ui[0]: "a0"
   ui[1]: ""
   ui[2]: ""
   ui[3]: ""
@@ -33,7 +33,7 @@ pinout:
   ui[7]: ""
 
   # Outputs
-  uo[0]: ""
+  uo[0]: "sum0"
   uo[1]: ""
   uo[2]: ""
   uo[3]: ""
@@ -43,7 +43,7 @@ pinout:
   uo[7]: ""
 
   # Bidirectional pins
-  uio[0]: ""
+  uio[0]: "b0"
   uio[1]: ""
   uio[2]: ""
   uio[3]: ""
