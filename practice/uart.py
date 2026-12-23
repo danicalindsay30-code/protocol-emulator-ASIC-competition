@@ -26,20 +26,46 @@ class UartTx:                      # classes are usually Capitalised
         return True
 
 class UartRx:
-    self.idle = True
-    self.data_cnt = 0
-    self.byte = []
+    def __init__(self):
+        self.state = "idle"
+        self.data_cnt = 0 #used in data state
+        self.byte = 0x00
+        self.error = False
 
     def tick(self,level):
-        if self.idle:
-            return None
+        if self.state == "idle":
+            self.data_cnt = 0
+            self.byte = 0x00
+            if level ==  0:
+                self.state = "data"
+
+        elif self.state == "data":
+            self.byte |= level << self.data_cnt
+            self.data_cnt += 1  
+            if self.data_cnt == 8:
+                self.state = "stop"
+
+        elif self.state == "stop":
+            if level == 1:
+                self.state = "idle"
+                return self.byte
+            else:
+                self.state = "idle"
+                self.error = True
+                return None
+   
+
+
         
         
         
 
 
 
-
-tx = Uart()
+tx = UartTx()
+rx = UartRx()
 tx.load_byte(0x41)
-print([tx.tick() for _ in range(12)])   # [0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1]
+for _ in range(15):
+    result = rx.tick(tx.tick())    # TX output goes straight into RX
+    if result is not None:
+        print(hex(result))         # should print 0x41
