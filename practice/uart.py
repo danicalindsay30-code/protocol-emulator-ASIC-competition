@@ -1,4 +1,4 @@
-class Uart:                      # classes are usually Capitalised
+class UartTx:                      # classes are usually Capitalised
     def __init__(self):
         self.frame = []          # was "frame": that name didn't exist yet -> NameError
         self.busy = False        # nothing is being sent at the start
@@ -24,6 +24,20 @@ class Uart:                      # classes are usually Capitalised
         self.position = 0        # NEW: start at the beginning of the new frame
         self.busy = True
         return True
+
+class UartRx:
+    self.idle = True
+    self.data_cnt = 0
+    self.byte = []
+
+    def tick(self,level):
+        if self.idle:
+            return None
+        
+        
+        
+
+
 
 
 tx = Uart()
